@@ -16,6 +16,5 @@ return RectorConfig::configure()
         privatization: true,
         earlyReturn: true,
         codingStyle: true,
-        naming: true
     )
     ->withPhpSets();
