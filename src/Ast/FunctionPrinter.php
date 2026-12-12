@@ -199,7 +199,7 @@ final class FunctionPrinter
         assert($commandNode instanceof CompoundCommandNode);
 
         // The parser builds only these compound commands.
-        match (true) { // @phpstan-ignore match.unhandled
+        match (true) { // @pun-ignore analyse/control-flow/unhandled-match
             $commandNode instanceof ForNode => $this->forCommand($commandNode),
             $commandNode instanceof CStyleForNode => $this->cStyleFor($commandNode),
             $commandNode instanceof WhileNode, $commandNode instanceof UntilNode => $this->loop($commandNode),
@@ -366,7 +366,7 @@ final class FunctionPrinter
 
     private function condition(ConditionalExpressionNode $conditionalExpressionNode): string
     {
-        return match (true) { // @phpstan-ignore match.unhandled
+        return match (true) { // @pun-ignore analyse/control-flow/unhandled-match
             $conditionalExpressionNode instanceof CondAndNode => $this->condition($conditionalExpressionNode->left).' && '.$this->condition($conditionalExpressionNode->right),
             $conditionalExpressionNode instanceof CondOrNode => $this->condition($conditionalExpressionNode->left).' || '.$this->condition($conditionalExpressionNode->right),
             $conditionalExpressionNode instanceof CondNotNode => '! '.$this->condition($conditionalExpressionNode->operand),

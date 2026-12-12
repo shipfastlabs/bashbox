@@ -554,7 +554,7 @@ final class Interpreter
     private function dispatchCommand(Node $node, StdinStream $stdinStream): ExecResult
     {
         // The parser builds only these node types; anything else fails loudly with UnhandledMatchError
-        return match (true) { // @phpstan-ignore match.unhandled
+        return match (true) { // @pun-ignore analyse/control-flow/unhandled-match
             $node instanceof SimpleCommandNode => $this->executeSimpleCommand($node, $stdinStream),
             $node instanceof IfNode => $this->executeIf($node, $stdinStream),
             $node instanceof ForNode => $this->inLoop(fn (): ExecResult => $this->executeFor($node, $stdinStream)),
