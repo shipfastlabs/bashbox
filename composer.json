@@ -21,7 +21,7 @@
         "peckphp/peck": "^0.3.0",
         "pestphp/pest": "^4.1.0",
         "pestphp/pest-plugin-type-coverage": "^4.0.2",
-        "shipfastlabs/pun": "^0.4.10",
+        "shipfastlabs/pun": "^0.4.11",
         "symfony/var-dumper": "^7.3.3"
     },
     "suggest": {
