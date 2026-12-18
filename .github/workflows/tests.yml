@@ -30,7 +30,7 @@ jobs:
           coverage: pcov
 
       - name: Setup Pun
-        uses: shipfastlabs/pun@34c2f7fd2fa26bcf92a56aa9c2cf578f4746d6c0 # v0.4.12
+        uses: shipfastlabs/pun@45a3f1029499b0774cd872e6d59c32a792d1f033 # v0.4.13
 
       - name: Install dependencies
         run: pun update --${{ matrix.dependency-version }} --no-interaction --prefer-dist
