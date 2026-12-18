@@ -18,12 +18,10 @@
         "php": "^8.4.0"
     },
     "require-dev": {
-        "laravel/pint": "^1.24.0",
         "peckphp/peck": "^0.3.0",
         "pestphp/pest": "^4.1.0",
         "pestphp/pest-plugin-type-coverage": "^4.0.2",
-        "phpstan/phpstan": "^2.1.26",
-        "rector/rector": "^2.1.7",
+        "shipfastlabs/pun": "^0.4.13",
         "symfony/var-dumper": "^7.3.3"
     },
     "suggest": {
@@ -49,21 +47,14 @@
         }
     },
     "scripts": {
-        "lint": "pint --parallel",
-        "refactor": "rector",
+        "lint": "pun check --fix",
         "test:type-coverage": "pest --type-coverage --min=100",
         "test:typos": "peck",
-        "test:lint": "pint --test",
+        "test:lint": "pun check",
         "test:unit": "pest --coverage --min=100",
-        "test:types": "phpstan",
-        "test:refactor": "rector --dry-run",
-        "format": [
-            "@lint",
-            "@refactor"
-        ],
+        "format": "@lint",
         "test": [
             "@test:lint",
-            "@test:types",
             "@test:unit"
         ]
     }

@@ -442,17 +442,17 @@ BashBox is built for untrusted input:
 
 ### Getting Started
 
-Clone the repo and install dependencies:
+Clone the repo and install dependencies with [Pun](https://punphp.com):
 
 ```bash
 git clone git@github.com:shipfastlabs/bashbox.git
 cd bashbox
-composer install
+pun install
 ```
 
 ### Running Tests
 
-BashBox uses [Pest](https://pestphp.com) for testing, [PHPStan](https://phpstan.org) for static analysis, [Pint](https://laravel.com/docs/pint) for code style, [Rector](https://getrector.com) for automated refactoring, and [Peck](https://github.com/peckphp/peck) for typo checking (it needs `aspell` installed).
+BashBox uses [Pest](https://pestphp.com) for testing, [Pun](https://punphp.com) for code style, refactoring and static analysis, and [Peck](https://github.com/peckphp/peck) for typo checking (it needs `aspell` installed).
 
 Run everything at once:
 
@@ -465,17 +465,14 @@ Or run each tool individually:
 ```bash
 composer test:unit          # Pest — unit tests, 100% line coverage required
 composer test:type-coverage # Pest — 100% type coverage required
-composer test:types         # PHPStan — static analysis (level 10)
-composer test:lint          # Pint — code style check
-composer test:refactor      # Rector — dry-run refactoring suggestions
+composer test:lint          # Pun — code style, refactoring and static analysis (level 10) check
 composer test:typos         # Peck — spell check class names, methods, etc.
 ```
 
 To auto-fix code style and apply refactors:
 
 ```bash
-composer lint     # Pint — fix code style
-composer refactor # Rector — apply refactors
+composer lint     # Pun — fix code style and apply refactors
 ```
 
 ### Before Submitting a PR
@@ -486,7 +483,7 @@ Make sure the full suite passes:
 composer test
 ```
 
-This runs lint, static analysis, and tests — in that order. All three must pass. Run `composer test:refactor` and `composer test:typos` too.
+This runs the Pun checks (code style, refactoring and static analysis), then the tests. Both must pass. Run `composer test:typos` too.
 
 ---
 

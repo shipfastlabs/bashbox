@@ -13,9 +13,9 @@ test('curl allows any URL with dangerouslyAllowFullInternetAccess', function ():
     );
     $allowList = new AllowList($network);
 
-    expect(fn (): ?object => $allowList->validateRequest('GET', 'https://any-website.com'))->not->toThrow(NetworkAccessDeniedException::class);
-    expect(fn (): ?object => $allowList->validateRequest('POST', 'https://example.com/api'))->not->toThrow(NetworkAccessDeniedException::class);
-    expect(fn (): ?object => $allowList->validateRequest('GET', 'http://untrusted-site.com'))->not->toThrow(NetworkAccessDeniedException::class);
+    expect(fn (): never => $allowList->validateRequest('GET', 'https://any-website.com'))->not->toThrow(NetworkAccessDeniedException::class);
+    expect(fn (): never => $allowList->validateRequest('POST', 'https://example.com/api'))->not->toThrow(NetworkAccessDeniedException::class);
+    expect(fn (): never => $allowList->validateRequest('GET', 'http://untrusted-site.com'))->not->toThrow(NetworkAccessDeniedException::class);
 });
 
 test('curl still respects denyPrivateRanges with full internet access', function (): void {
@@ -26,15 +26,15 @@ test('curl still respects denyPrivateRanges with full internet access', function
     );
     $allowList = new AllowList($network);
 
-    expect(fn (): ?object => $allowList->validateRequest('GET', 'http://192.168.1.1'))->toThrow(
+    expect(fn (): never => $allowList->validateRequest('GET', 'http://192.168.1.1'))->toThrow(
         NetworkAccessDeniedException::class,
         'private'
     );
-    expect(fn (): ?object => $allowList->validateRequest('GET', 'http://10.0.0.1'))->toThrow(
+    expect(fn (): never => $allowList->validateRequest('GET', 'http://10.0.0.1'))->toThrow(
         NetworkAccessDeniedException::class,
         'private'
     );
-    expect(fn (): ?object => $allowList->validateRequest('GET', 'http://127.0.0.1'))->toThrow(
+    expect(fn (): never => $allowList->validateRequest('GET', 'http://127.0.0.1'))->toThrow(
         NetworkAccessDeniedException::class,
         'private'
     );
@@ -48,11 +48,11 @@ test('curl allows any HTTP method with dangerouslyAllowFullInternetAccess', func
     );
     $allowList = new AllowList($network);
 
-    expect(fn (): ?object => $allowList->validateRequest('POST', 'https://example.com'))->not->toThrow(NetworkAccessDeniedException::class);
-    expect(fn (): ?object => $allowList->validateRequest('PUT', 'https://example.com'))->not->toThrow(NetworkAccessDeniedException::class);
-    expect(fn (): ?object => $allowList->validateRequest('DELETE', 'https://example.com'))->not->toThrow(NetworkAccessDeniedException::class);
-    expect(fn (): ?object => $allowList->validateRequest('PATCH', 'https://example.com'))->not->toThrow(NetworkAccessDeniedException::class);
-    expect(fn (): ?object => $allowList->validateRequest('OPTIONS', 'https://example.com'))->not->toThrow(NetworkAccessDeniedException::class);
+    expect(fn (): never => $allowList->validateRequest('POST', 'https://example.com'))->not->toThrow(NetworkAccessDeniedException::class);
+    expect(fn (): never => $allowList->validateRequest('PUT', 'https://example.com'))->not->toThrow(NetworkAccessDeniedException::class);
+    expect(fn (): never => $allowList->validateRequest('DELETE', 'https://example.com'))->not->toThrow(NetworkAccessDeniedException::class);
+    expect(fn (): never => $allowList->validateRequest('PATCH', 'https://example.com'))->not->toThrow(NetworkAccessDeniedException::class);
+    expect(fn (): never => $allowList->validateRequest('OPTIONS', 'https://example.com'))->not->toThrow(NetworkAccessDeniedException::class);
 });
 
 test('curl respects restrictions without dangerouslyAllowFullInternetAccess', function (): void {
@@ -63,12 +63,12 @@ test('curl respects restrictions without dangerouslyAllowFullInternetAccess', fu
     );
     $allowList = new AllowList($network);
 
-    expect(fn (): ?object => $allowList->validateRequest('GET', 'https://example.com'))->toThrow(
+    expect(fn (): never => $allowList->validateRequest('GET', 'https://example.com'))->toThrow(
         NetworkAccessDeniedException::class,
         'dangerouslyAllowFullInternetAccess'
     );
 
-    expect(fn (): ?object => $allowList->validateRequest('POST', 'https://allowed.com'))->toThrow(
+    expect(fn (): never => $allowList->validateRequest('POST', 'https://allowed.com'))->toThrow(
         NetworkAccessDeniedException::class,
         'dangerouslyAllowFullInternetAccess'
     );
@@ -81,7 +81,7 @@ test('empty allowedUrlPrefixes is valid with dangerouslyAllowFullInternetAccess'
     );
     $allowList = new AllowList($network);
 
-    expect(fn (): ?object => $allowList->validateRequest('GET', 'https://example.com'))->not->toThrow(NetworkAccessDeniedException::class);
+    expect(fn (): never => $allowList->validateRequest('GET', 'https://example.com'))->not->toThrow(NetworkAccessDeniedException::class);
 });
 
 test('dangerouslyAllowFullInternetAccess takes precedence over allowedUrlPrefixes', function (): void {
@@ -92,8 +92,8 @@ test('dangerouslyAllowFullInternetAccess takes precedence over allowedUrlPrefixe
     );
     $allowList = new AllowList($network);
 
-    expect(fn (): ?object => $allowList->validateRequest('GET', 'https://other.com'))->not->toThrow(NetworkAccessDeniedException::class);
-    expect(fn (): ?object => $allowList->validateRequest('POST', 'https://another.com'))->not->toThrow(NetworkAccessDeniedException::class);
+    expect(fn (): never => $allowList->validateRequest('GET', 'https://other.com'))->not->toThrow(NetworkAccessDeniedException::class);
+    expect(fn (): never => $allowList->validateRequest('POST', 'https://another.com'))->not->toThrow(NetworkAccessDeniedException::class);
 });
 
 test('private ranges can be accessed when denyPrivateRanges is false', function (): void {
@@ -158,7 +158,7 @@ test('localhost is blocked with full internet access and denyPrivateRanges', fun
     );
     $allowList = new AllowList($network);
 
-    expect(fn (): ?object => $allowList->validateRequest('GET', 'http://localhost'))->toThrow(
+    expect(fn (): never => $allowList->validateRequest('GET', 'http://localhost'))->toThrow(
         NetworkAccessDeniedException::class,
         'private'
     );
